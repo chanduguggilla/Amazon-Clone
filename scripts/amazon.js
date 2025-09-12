@@ -1,4 +1,4 @@
-const products=[{
+/*const products=[{
     image:'images/products/athletic-cotton-socks-6-pairs.jpg',
     name:'Black and Gray Athletic Cotton Socks - 6 Pairs',
     rating:{
@@ -22,7 +22,16 @@ const products=[{
         count:56
     },
     priceCents:799
-}];
+},{
+    image:'images/products/black-2-slot-toaster.jpg',
+    name:'2 Slot Toaster - Black',
+    rating:{
+        stars:5.0,
+        count:2024
+    },
+    priceCents:1899
+}];*/ 
+//We dont have to use the above array bcs we already using the products.js from the data file
 let productsHTML='';
 
 products.forEach((product)=>{
