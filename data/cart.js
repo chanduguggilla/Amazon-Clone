@@ -1,1 +1,1 @@
-const cart=[]
+export const cart=[] //Now this variable is accessed by outside of cart.js
