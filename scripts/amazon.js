@@ -33,6 +33,7 @@
 }];*/ 
 //We dont have to use the above array bcs we already using the products.js from the data file
 import {cart} from '../data/cart.js'; // .. represents to access the folders outside the current folders
+import {products} from '../data/products.js';
 let productsHTML='';
 
 products.forEach((product)=>{
