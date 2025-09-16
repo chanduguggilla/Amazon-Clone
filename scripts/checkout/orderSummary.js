@@ -4,6 +4,7 @@ import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions,getDeliveryOption} from '../../data/deliveryOtions.js'; 
 import { renderPaymentSummary } from './paymentSummary.js';
+import { dollarToRupee } from '../utils/rupees.js';
 // .. represents the folders outside the current folders
 // . represents the folders inside the current folder
 export function renderOrderSummary(){
@@ -32,7 +33,7 @@ export function renderOrderSummary(){
                     ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                    $${formatCurrency(matchingProduct.priceCents)}
+                    ₹${dollarToRupee(formatCurrency(matchingProduct.priceCents))}
                 </div>
                 <div class="product-quantity">
                     <span>
@@ -64,7 +65,7 @@ export function renderOrderSummary(){
             const today=dayjs();
             const deliveryDate=today.add(deliveryOption.deliveryDays,'days');
             const dateString=deliveryDate.format('dddd, MMMM D');
-            const priceString=deliveryOption.priceCents===0 ? 'FREE -' : `$${formatCurrency(deliveryOption.priceCents)} -`;
+            const priceString=deliveryOption.priceCents===0 ? 'FREE -' : `₹${dollarToRupee(formatCurrency(deliveryOption.priceCents))} -`;
             const isChecked=deliveryOption.id===cartItem.deliveryOptionId;
             html+=`
             <div class="delivery-option js-delivery-option"

@@ -2,6 +2,7 @@ import {cart} from '../../data/cart.js';
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOtions.js';
 import { formatCurrency } from '../utils/money.js';
+import { dollarToRupee } from '../utils/rupees.js';
 export function renderPaymentSummary(){
     let productPriceCents=0;
     let shippingPriceCents=0;
@@ -24,31 +25,31 @@ export function renderPaymentSummary(){
             <div class="payment-summary-row">
                 <div>Items (${totalItems}):</div>
                 <div class="payment-summary-money">
-                    $${formatCurrency(productPriceCents)}</div>
+                    ₹${dollarToRupee(formatCurrency(productPriceCents))}</div>
             </div>
 
             <div class="payment-summary-row">
                 <div>Shipping &amp; handling:</div>
                 <div class="payment-summary-money">
-                    $${formatCurrency(shippingPriceCents)}</div>
+                    ₹${dollarToRupee(formatCurrency(shippingPriceCents))}</div>
             </div>
 
             <div class="payment-summary-row subtotal-row">
                 <div>Total before tax:</div>
                 <div class="payment-summary-money">
-                    $${formatCurrency(totalBeforeTaxCents)}</div>
+                    ₹${dollarToRupee(formatCurrency(totalBeforeTaxCents))}</div>
             </div>
 
             <div class="payment-summary-row">
                 <div>Estimated tax (10%):</div>
                 <div class="payment-summary-money">
-                    $${formatCurrency(taxCents)}</div>
+                    ₹${dollarToRupee(formatCurrency(taxCents))}</div>
             </div>
 
             <div class="payment-summary-row total-row">
                 <div>Order total:</div>
                 <div class="payment-summary-money">
-                    $${formatCurrency(totalCents)}</div>
+                    ₹${dollarToRupee(formatCurrency(totalCents))}</div>
             </div>
 
             <button class="place-order-button button-primary">
@@ -57,4 +58,11 @@ export function renderPaymentSummary(){
     `;
     document.querySelector('.js-payment-summary')
         .innerHTML=paymentSummaryHTML;
+    if(totalItems>1){
+        document.querySelector('.js-cart-total')
+        .innerHTML=totalItems+' Items';
+    }else{
+    document.querySelector('.js-cart-total')
+        .innerHTML=totalItems+' Item';
+    }
 }
