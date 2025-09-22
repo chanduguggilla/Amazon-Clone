@@ -1,11 +1,11 @@
 import {renderOrderSummary} from '../../scripts/checkout/orderSummary.js';
 import { loadFromStorage } from "../../data/cart.js";
-import { loadProducts } from '../../data/products.js';
+import { loadProducts ,loadProductsFetch } from '../../data/products.js';
 describe('test suits: renderOrderSummary',()=>{
     beforeAll((done)=>{ //done function will wait till complete execution of the function
-        loadProducts(()=>{
-            done(); //It will go to next step only if we call done() again otherwise it wont go
-        });  
+        loadProductsFetch().then(()=>{
+            done();
+        });
     });
     it('displays the cart',()=>{
         document.querySelector('.js-test-container')
