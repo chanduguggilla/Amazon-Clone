@@ -4,12 +4,21 @@ import { loadProducts,loadProductsFetch} from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 
 async function loadPage(){
-    await loadProductsFetch();
-    await new Promise((resolve)=>{
-        loadCart(()=>{
-            resolve();
+    try{
+
+        // throw 'Error 1';
+        
+        await loadProductsFetch();
+        await new Promise((resolve,reject)=>{
+            // throw 'Error 2'; //1st way to create an error manually inside a Promise 
+            loadCart(()=>{
+                //reject('Error 3'); //reject creates an error in future 
+                resolve();
+            });
         });
-    });
+    } catch(error){
+        console.log('Unexpected Error.Please try again later.');
+    }
     renderOrderSummary();
     renderPaymentSummary();
 }

@@ -59,6 +59,8 @@ export function loadProductsFetch(){
       return new Products(productDetails);
       });
       
+  }).catch((error)=>{
+    console.log('Unexpected Error.Please try again later.');
   }); 
   return promise;
 }
@@ -74,6 +76,11 @@ export function loadProducts(renderProductGrid){
       });
       renderProductGrid();
   });
+
+  xhr.addEventListener('error',(error)=>{
+    console.log('Unexpected Error.Please try again later.');
+  }); //This error is for Callbacks
+
   xhr.open('GET','https://supersimplebackend.dev/products');
   xhr.send(); //Asynchronous code
 }
