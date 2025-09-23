@@ -1,4 +1,5 @@
 import { formatCurrency } from "../scripts/utils/money.js";
+import { dollarToRupee } from "../scripts/utils/rupees.js";
 export function getProduct(productId){
   let matchingProduct;
       products.forEach((product)=>{
@@ -57,11 +58,11 @@ export function loadProductsFetch(){
       }
       return new Products(productDetails);
       });
-      renderProductGrid();
+      
   }); 
   return promise;
 }
-loadProductsFetch();
+
 export function loadProducts(renderProductGrid){
   const xhr=new XMLHttpRequest();
   xhr.addEventListener('load',()=>{
@@ -76,7 +77,6 @@ export function loadProducts(renderProductGrid){
   xhr.open('GET','https://supersimplebackend.dev/products');
   xhr.send(); //Asynchronous code
 }
-
 
 /*
 export const products = [

@@ -1,4 +1,3 @@
-
 export let cart;
 loadFromStorage(); 
 export function loadFromStorage(){
@@ -60,4 +59,13 @@ export function updateDeliveryOption(productId,deliveryOptionId){
         });
     matchingItem.deliveryOptionId=deliveryOptionId;
     saveToStorage();
+}
+
+export function loadCart(renderProductGrid){
+  const xhr=new XMLHttpRequest();
+  xhr.addEventListener('load',()=>{
+      renderProductGrid();
+  });
+  xhr.open('GET','https://supersimplebackend.dev/cart');
+  xhr.send(); //Asynchronous code
 }
